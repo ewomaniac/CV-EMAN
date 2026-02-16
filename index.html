@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Eman Naeem | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://kit.fontawesome.com/7a4b62b0a4.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">EMAN</div>
+
+    <ul class="nav-links">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-icons">
+        <i class="fas fa-download" onclick="downloadCV()" title="Download CV"></i>
+        <i class="fas fa-moon" id="modeIcon" onclick="toggleMode()" title="Toggle Mode"></i>
+    </div>
+</nav>
+
+
+<section class="hero">
+    <h1>Eman Naeem</h1>
+    <h3>Software Developer | BS Computer Science</h3>
+    <p>Building scalable systems with clean architecture & structured logic.</p>
+</section>
+
+<section class="section" id="profile">
+    <h2>Profile</h2>
+    <p>
+        Third-year Computer Science student at FAST-NUCES with strong expertise in 
+        software engineering, object-oriented programming, database systems, 
+        cloud fundamentals, and computer networks. 
+        Experienced in building full-stack applications, system-level programs, 
+        and modular Python architectures following SOLID principles.
+    </p>
+</section>
+
+<section class="section" id="skills">
+    <h2>Technical Expertise</h2>
+
+    <div class="skills-grid">
+        <div class="skill-card">C / C++ </div>
+        <div class="skill-card">Python </div>
+        <div class="skill-card">Assembly Language (8086 / NASM)</div>
+        <div class="skill-card">HTML, CSS</div>
+        <div class="skill-card">React.js + Node.js</div>
+        <div class="skill-card">SQL Server + Database Design</div>
+        <div class="skill-card">Operating Systems</div>
+        <div class="skill-card">Cloud Computing Fundamentals</div>
+        <div class="skill-card">Computer Networks</div>
+        <div class="skill-card">Project Management </div>
+        <div class="skill-card">AWS </div>
+        <div class="skill-card">Wireshark + Packet Analysis</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">VMware Virtualization</div>
+        <div class="skill-card">Research Writing </div>
+        <div class="skill-card">Cisco Packet Tracer</div>
+    </div>
+</section>
+
+
+<section class="section" id="projects">
+    <h2>Projects</h2>
+
+    <div class="project-card" onclick="toggleProject(this)">
+        <h3>JetSetGo Web Application </h3>
+        <div class="project-details">
+            <p>
+                A modular travel management system in Python implementing 
+                OOP and SOLID principles. Features include authentication, posts, 
+                reviews, budgeting system, task management, and notification modules.
+                Designed scalable class hierarchies ensuring maintainability.
+            </p>
+        </div>
+    </div>
+
+    <div class="project-card" onclick="toggleProject(this)">
+        <h3>Food Delivery App</h3>
+        <div class="project-details">
+            <p>
+                A responsive online food ordering platform with a React.js
+                frontend and SQL Server backend. Implemented dynamic menu
+                browsing, cart management, secure ordering, and backend
+                integration to manage customer data and transactions. Focused
+                on real-world functionality and seamless UI/UX design.
+            </p>
+        </div>
+    </div>
+
+    <div class="project-card" onclick="toggleProject(this)">
+        <h3>Mini Instagram Platform </h3>
+        <div class="project-details">
+            <p>
+                A social media simulation in C++ utilizing Graph Data
+                Structures to manage user connections, post sharing, messaging,
+                and follow requests. Focused on optimizing data flow and
+                enhancing interactive user experiences through efficient graph
+                algorithms.
+            </p>
+        </div>
+    </div>
+
+    <div class="project-card" onclick="toggleProject(this)">
+        <h3>Ping Pong Arcade Game </h3>
+        <div class="project-details">
+            <p>
+                A fast-paced two-player Ping Pong game in NASM
+                Assembly, featuring smooth paddle controls, dynamic ball
+                movement, animated backgrounds, and real-time sound effects.
+                Delivering an engaging arcade experience by mastering lowlevel graphics programming and gameplay design.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<section class="section" id="education">
+    <h2>Education</h2>
+    <p><strong>FAST National University of Computer and Emerging Sciences</strong> –  Bachelor of Science in Computer Science, Expected Graduation: 2027 </p>
+    <p>Crescent Model Higher Secondary School –  A Levels, February 2021 - May 2023</p>
+    <p>Beaconhouse School System –  O Levels, August 2018 – January 2021
+</p>
+</section>
+
+
+<section class="section" id="contact">
+    <h2>Contact</h2>
+    <p>Email: emannaeem3719@gmail.com</p>
+    <p>Phone: +92 305 5594059</p>
+    <p>LinkedIn: linkedin.com/in/19-eman-naeem</p>
+</section>
+
+<footer>
+    © 2026 Eman Naeem
+</footer>
+
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark");
+    const icon = document.getElementById("modeIcon");
+    icon.classList.toggle("fa-moon");
+    icon.classList.toggle("fa-sun");
+}
+
+function downloadCV() {
+    window.print();
+}
+
+function toggleProject(card) {
+    card.classList.toggle("active");
+}
+
+
+document.querySelectorAll("#contact p").forEach(item => {
+    item.addEventListener("click", () => {
+        const text = item.innerText.replace("Email: ", "").replace("Phone: ", "");
+        navigator.clipboard.writeText(text);
+        item.classList.add("copied");
+        setTimeout(() => item.classList.remove("copied"), 800);
+    });
+});
+</script>
+

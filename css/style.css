@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f6f5f3;
+    color: #494D5F;
+    transition: 0.4s ease;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(162, 137, 137, 0.95);
+    backdrop-filter: blur(10px);
+    color: #EDF7F6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    color: #7acfd6;
+    transform: scale(1.05);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #EDF7F6;
+    font-size: 14px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #7acfd6;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #7acfd6;
+}
+
+
+.nav-icons i {
+    margin-left: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-icons i:hover {
+    color: #7acfd6;
+    transform: scale(1.1);
+}
+
+.hero {
+    margin-top: 120px;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #A28989;
+    letter-spacing: 1px;
+}
+
+.section {
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 0 20px;
+    transition: 0.4s ease;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    border-left: 5px solid #A28989;
+    padding-left: 12px;
+    color: #A28989;
+    transition: 0.3s;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-card {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    background: #A28989;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(162,137,137,0.3);
+}
+
+.project-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.project-card:hover {
+    background: #A28989;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(162,137,137,0.25);
+}
+
+.project-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.project-card.active .project-details {
+    max-height: 250px;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #A28989;
+    color: #EDF7F6;
+    margin-top: 60px;
+    transition: 0.4s;
+}
+
+
+.dark {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+.dark .navbar {
+    background: #beef00; 
+    color: #494D5F
+}
+
+.dark .nav-links a {
+    color: #494D5F;
+}
+
+.dark .hero h1 { color: #beef00; }
+.dark .section h2 {
+    border-left: 5px solid #beef00;  
+    color: #beef00;
+}
+
+.dark .skill-card,
+.dark .project-card {
+    background: #1f2937;
+}
+
+.dark .skill-card:hover,
+.dark .project-card:hover {
+    background: #beef00;
+    color: #494D5F;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(162,137,137,0.25);
+}
+
+.dark footer {
+    background: #beef00;   
+    color: #494D5F;
+}
+
+@media(max-width:768px){
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+
+
+#education p {
+    position: relative;
+    padding-left: 20px;
+    transition: 0.3s ease;
+}
+
+#education p::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #A28989;
+    transition: 0.3s ease;
+}
+
+#education p:hover {
+    transform: translateX(5px);
+}
+
+#education p:hover::before {
+    transform: scale(1.5);
+}
+
+.dark #education p::before {
+    background: #beef00;
+}
+
+#contact p {
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+#contact p:hover {
+    transform: translateX(5px);
+}
+
+#contact p::after {
+    content: "Click to copy";
+    position: absolute;
+    right: 0;
+    font-size: 12px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+#contact p:hover::after {
+    opacity: 0.6;
+}
+
+#contact p.copied {
+    transform: scale(1.03);
+}
